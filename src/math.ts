@@ -4,7 +4,6 @@ type Placement = { horizontal: number; vertical: number, total: number };
 export function fitPanelsOnRoof(panel: Rectangle, roof: Rectangle) {
   const regular = startWithOriginalOrientation(panel, roof);
   const rotated = startWithRotatedOrientation(panel, roof);
-  console.log(regular, rotated);
   return regular.total > rotated.total ? regular : rotated;
 }
 
