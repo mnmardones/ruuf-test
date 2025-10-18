@@ -4,7 +4,7 @@ type Placement = { horizontal: number; vertical: number, total: number };
 export function fitPanelsOnRoof(panel: Rectangle, roof: Rectangle) {
   const regular = startWithOriginalOrientation(panel, roof);
   const rotated = startWithRotatedOrientation(panel, roof);
-
+  console.log(regular, rotated);
   return regular.total > rotated.total ? regular : rotated;
 }
 
@@ -12,8 +12,8 @@ function startWithOriginalOrientation(panel: Rectangle, roof: Rectangle) {
   const regularPlacement = tryOriginalOrientation(panel, roof);
   const rotatedPlacement =
     try90DegreesRotation(panel, {
-      width: roof.width - regularPlacement.horizontal * panel.width,
-      height: roof.height - regularPlacement.vertical * panel.height,
+      width: roof.width,
+      height: roof.height - regularPlacement.vertical * panel.height
     });
   return {
     regularPlacement,
@@ -25,7 +25,7 @@ function startWithOriginalOrientation(panel: Rectangle, roof: Rectangle) {
 function startWithRotatedOrientation(panel: Rectangle, roof: Rectangle) {
   const rotatedPlacement = try90DegreesRotation(panel, roof);
   const regularPlacement = tryOriginalOrientation(panel, {
-    width: roof.width - rotatedPlacement.horizontal * panel.height,
+    width: roof.width,
     height: roof.height - rotatedPlacement.vertical * panel.width
   })
     return {
@@ -47,4 +47,3 @@ function try90DegreesRotation(panel: Rectangle, roof: Rectangle): Placement {
   return { horizontal, vertical, total: horizontal * vertical};
 }
 
-// console.log(fitPanelsOnRoof({ width: 2, height: 2}, { width: 3, height: 5}))
