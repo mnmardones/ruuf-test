@@ -1,6 +1,8 @@
-import { useMemo, useState, type ChangeEvent } from 'react'
+import { useMemo, useState, type ChangeEvent, type CSSProperties } from 'react'
 import './App.css'
 import { fitPanelsOnRoof } from './math'
+
+const scale = 15;
 
 function App() {
   const [panelWidth, setPanelWidth] = useState<number>(1)
@@ -57,10 +59,25 @@ function App() {
 }
 
 function PanelFill({ width, height, verticalCount, horizontalCount }: { width: number, height: number, verticalCount: number, horizontalCount: number }) {
+  const style = (row: number, col: number): CSSProperties => {
+    const widthInPx = width * scale;
+    const heightInPx = height * scale;
+    const leftOffset = col * widthInPx;
+    const topOffset = row * heightInPx
+
+    return {
+      width: `${widthInPx}px`,
+      height: `${heightInPx}px`,
+      left: `${leftOffset}px`,
+      top: `${topOffset}px`
+    };
+  }
   return (
     <>
       {Array.from({ length: verticalCount }).flatMap((_, row) => {
-        return Array.from({ length: horizontalCount }).map((_, col) => <div key={`${row}-${col}`} className="panel" style={{ width: `${width * 15}px`, height: `${height * 15}px`, left: `${col * width * 15}px`, top: `${row * height * 15}px` }} />)
+        return Array.from({ length: horizontalCount }).map((_, col) => (
+        <div key={`${row}-${col}`} className="panel" style={style(row, col)}/>)
+        )
       })}
     </>
   )
